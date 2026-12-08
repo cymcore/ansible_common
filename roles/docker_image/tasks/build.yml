@@ -2,5 +2,5 @@
   become: true
   shell: 
     cmd: docker build -t {{ dockerImageName }} .
-    chdir: /volumes/docker/run/{{ dockerContainerName }}/build/
+    chdir: "{{ dockerBuildDir | default('/volumes/docker/run/' + dockerContainerName + '/build/') }}"
   when: isImageExists.stdout == 'false'
